@@ -1,0 +1,34 @@
+name: Build WeasyPrint Windows OneDir
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install weasyprint
+          pip install pyinstaller
+
+      - name: Generate executable
+        run: python -m PyInstaller weasyprint/__main__.py -n weasyprint --onedir
+
+      - name: Test executable
+        run: dist/weasyprint/weasyprint --info
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: weasyprint-windows-onedir
+          path: dist/weasyprint
