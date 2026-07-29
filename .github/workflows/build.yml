@@ -22,11 +22,7 @@ jobs:
           pip install pyinstaller
 
       - name: Build one-dir executable
-        run: |
-          python -m PyInstaller -n weasyprint --onedir -F weasyprint/__main__.py
-
-      - name: Show build result
-        run: dir dist\weasyprint
+        run: python -m PyInstaller -n weasyprint --onedir -F -m weasyprint
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
